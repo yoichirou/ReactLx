@@ -1,0 +1,324 @@
+.christmas-layout {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  padding-top: 68px;
+  padding-bottom: 64px;
+  overflow-x: hidden;
+}
+
+.bg-natal-animado {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* Fundo de ecrã inteiro fixo atrás de todo o conteúdo */
+.bg-natal-animado::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(10, 15, 25, 0.45), rgba(10, 15, 25, 0.45)),
+    url("/christmas-full-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Mantém a tua animação de neve por cima */
+.bg-natal-animado::after {
+  content: "";
+  position: fixed;
+  inset: -100px 0 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(3px 3px at 20% 30%, rgba(255, 255, 255, 0.8) 50%, transparent),
+    radial-gradient(2px 2px at 70% 10%, rgba(255, 255, 255, 0.6) 50%, transparent),
+    radial-gradient(4px 4px at 40% 80%, rgba(255, 255, 255, 0.5) 50%, transparent),
+    radial-gradient(2px 2px at 85% 60%, rgba(255, 255, 255, 0.7) 50%, transparent);
+  background-size: 250px 250px;
+  animation: cair-neve 10s linear infinite;
+}
+
+@keyframes cair-neve {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(250px);
+  }
+}
+
+/* Garante que o conteúdo fica acima da neve e sem fundo sólido a tapar as bordas */
+.christmas-layout__content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  background: transparent;
+}
+
+.btn-natal-vermelho {
+  background-color: #c41e3a; /* Vermelho cardinal / Natal */
+  color: #ffffff;
+  border: 2px solid #d4af37; /* Detalhe dourado subtil */
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-natal-vermelho:hover {
+  background-color: #9e152c;
+  transform: translateY(-1px);
+}
+
+.bg-natal-vermelho {
+  background: linear-gradient(135deg, #8e1629 0%, #590b17 100%);
+  color: #ffffff;
+}
+
+
+h1, h2, p {
+  color: #e5c158;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8); /* Dá um extra de leitura sobre a imagem */
+}
+
+/* Navbar natalícia */
+.christmas-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(22, 42, 28, 0.9) 0%,
+    rgba(68, 13, 23, 0.92) 50%,
+    rgba(22, 42, 28, 0.9) 100%
+  );
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid #d4af37;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.christmas-nav__lights {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 4px 12px 0;
+  pointer-events: none;
+}
+
+.christmas-nav__lights span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  animation: nav-luz-pisca 2.4s infinite ease-in-out;
+}
+
+.christmas-nav__lights span:nth-child(3n + 1) {
+  background-color: #ffdf6b;
+  box-shadow: 0 0 8px #ffdf6b;
+}
+
+.christmas-nav__lights span:nth-child(3n + 2) {
+  background-color: #ff4d6d;
+  box-shadow: 0 0 8px #ff4d6d;
+  animation-delay: 0.7s;
+}
+
+.christmas-nav__lights span:nth-child(3n + 3) {
+  background-color: #52d681;
+  box-shadow: 0 0 8px #52d681;
+  animation-delay: 1.4s;
+}
+
+@keyframes nav-luz-pisca {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.christmas-nav__inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 10px 20px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.christmas-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.christmas-nav__icon {
+  font-size: 1.25rem;
+}
+
+.christmas-nav__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #e5c158;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+
+.christmas-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.christmas-nav__link {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.christmas-nav__link:hover {
+  background-color: rgba(196, 30, 58, 0.35);
+  border-color: rgba(212, 175, 55, 0.7);
+  color: #ffe999;
+}
+
+.christmas-nav__link.is-active {
+  background-color: #c41e3a;
+  border-color: #d4af37;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+}
+
+.christmas-nav__toggle {
+  display: none;
+  background-color: #c41e3a;
+  color: #ffffff;
+  border: 1.5px solid #d4af37;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .christmas-nav__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .christmas-nav__links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 14px 20px;
+    background: rgba(24, 10, 14, 0.96);
+    border-bottom: 2px solid #d4af37;
+  }
+
+  .christmas-nav__links.is-open {
+    display: flex;
+  }
+
+  .christmas-nav__link {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Footer natalício */
+.christmas-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 25;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(22, 42, 28, 0.92) 0%,
+    rgba(68, 13, 23, 0.94) 50%,
+    rgba(22, 42, 28, 0.92) 100%
+  );
+  backdrop-filter: blur(8px);
+  border-top: 2px solid #d4af37;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.christmas-footer__inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.christmas-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.christmas-footer__icon {
+  font-size: 1.15rem;
+}
+
+.christmas-footer__text {
+  color: #e5c158;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+
+.christmas-footer__links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.christmas-footer__link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.christmas-footer__link:hover {
+  background-color: #c41e3a;
+  border-color: #e5c158;
+  color: #fff3bd;
+}

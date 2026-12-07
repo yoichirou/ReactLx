@@ -1,0 +1,76 @@
+export const Prendas = {
+  Diogo: [
+      {
+        id: 1,
+        pessoa: "Pai",
+        nome: "Coluna Bluetooth JBL GO 4 (Preto)",
+        preco: "58,27 €",
+        ondeExiste: "Worten",
+      },
+      {
+        id: 2,
+        pessoa: "Irmão",
+        nome: "Pack Presente Odisseias - Adrenalina Top",
+        preco: "49,90 €",
+        ondeExiste: "Fnac",
+      },
+      {
+        id: 3,
+        pessoa: "Mãe",
+        nome: "Pulseira Desportiva Xiaomi Smart Band 9 (Azul)",
+        preco: "29,97 €",
+        ondeExiste: "Worten",
+      },
+      {
+        id: 4,
+        pessoa: "Avó",
+        nome: "Pack Presente Odisseias - Cinemas NOS: Bilhetes & Pipocas a Dois",
+        preco: "23,90 €",
+        ondeExiste: "Fnac",
+      },
+      {
+        id: 5,
+        pessoa: "Mãe",
+        nome: "Gorro de Malha Jacquard com Lã",
+        preco: "19,95 €",
+        ondeExiste: "Zara",
+      },
+    ],  
+  Manuel: [
+      {
+        id: 6,
+        pessoa: "Mãe",
+        nome: "Camisola 100% Lã Merino (Preto)",
+        preco: "35,99 €",
+        ondeExiste: "MO",
+      },
+      {
+        id: 7,
+        pessoa: "Pai",
+        nome: "Pack Presente Odisseias - Tascas e Petiscos a Dois",
+        preco: "19,90 €",
+        ondeExiste: "Fnac",
+      },
+      {
+        id: 8,
+        pessoa: "Tia",
+        nome: "Sweater de Lã com Jacquard Animal",
+        preco: "59,95 €",
+        ondeExiste: "Zara",
+      },
+      {
+        id: 9,
+        pessoa: "Mãe",
+        nome: "Pack Presente Odisseias - Brunch a Dois",
+        preco: "29,90 €",
+        ondeExiste: "Fnac",
+      },
+      {
+        id: 10,
+        pessoa: "Irmã",
+        nome: "Luvas de Malha com Mistura de Lã",
+        preco: "25,95 €",
+        ondeExiste: "Zara",
+      },
+    ],
+};

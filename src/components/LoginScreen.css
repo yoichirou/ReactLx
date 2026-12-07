@@ -1,0 +1,125 @@
+#form {
+    width: 90%;
+    max-width: 28rem;
+    margin: 3rem auto;
+    padding: 1.5rem 2rem;
+    background: linear-gradient(180deg, #253c3c, #1d4949);
+    border-radius: 8px;
+    box-shadow: 0 0 16px 1px rgba(0, 0, 0, 0.5);
+}
+
+.control,
+fieldset {
+    margin-bottom: 1rem;
+}
+
+.control {
+    width: 100%;
+    max-width: 14rem;
+    margin-bottom: 1rem;
+}
+
+.control.no-margin {
+    margin-bottom: 0;
+}
+
+.control label {
+    display: block;
+    font-size: 0.8rem;
+    margin-bottom: 0.2rem;
+    color: #9bafaf;
+    text-transform: uppercase;
+    font-weight: bold;
+    text-align: center
+}
+
+.control input {
+    display: block;
+    width: 100%;
+    max-width: 15rem;
+    padding: 0.4rem 0.5rem;
+    font-size: 1rem;
+    border-radius: 4px;
+    border: 1px solid #758a8a;
+    background-color: #869999;
+    color: #142020;
+}
+
+.control select {
+    display: block;
+    width: 100%;
+    max-width: 15rem;
+    padding: 0.5rem;
+    font-size: 1rem;
+    border-radius: 4px;
+    border: 1px solid #758a8a;
+    background-color: #869999;
+    color: #142020;
+}
+
+.control:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+}
+
+.control:has(input[type="checkbox"]) label {
+    margin: 0;
+}
+
+.control input[type="checkbox"] {
+    display: inline-block;
+    width: auto;
+    max-width: none;
+    margin-right: 0.5rem;
+    border-radius: 0;
+    border: none;
+    background-color: transparent;
+    color: #d9e2f1;
+}
+
+.control-error {
+    color: #ffca99;
+    font-size: 0.8rem;
+    height: 2rem;
+    padding: 0.5rem 0;
+}
+
+.control-error p {
+    margin: 0;
+}
+
+.control-row {
+    display: flex;
+    flex-direction: column;
+    /* Faz os campos ficarem na vertical */
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 1rem;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.25rem;
+    margin-bottom: 0;
+}
+
+/* .form-actions button {
+    background-color: #6b0d0d;
+    color: #e8d8d8;
+    border: none;
+    border-radius: 5px;
+    padding: 9px 28px;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.2s ease;
+} */
+
+/* .form-actions button:hover {
+    background-color: #851212;
+} */
+
+
+
+

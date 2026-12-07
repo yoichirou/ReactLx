@@ -1,0 +1,7 @@
+.c-card {
+  background-color: antiquewhite;
+  color: #16171d;
+  max-width: 240px;
+  width: 100%;
+  box-sizing: border-box;
+}
