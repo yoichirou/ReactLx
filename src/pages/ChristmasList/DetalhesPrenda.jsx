@@ -25,7 +25,7 @@ export default function DetalhesPrenda() {
 
     return (
         <div className="bg-natal-animado">
-            <h1 className="cor">Prendas</h1>
+            <h1 className="cor mt-3">Prendas</h1>
 
             <div className='row justify-content-center ms-2'>
                 <ListaPrendas isDetails={true} {...prenda} />
